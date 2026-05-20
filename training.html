@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roast & Bloom Coffee</title>
+  <style>
+    :root {
+      --bg: #19130b;
+      --cream: #f3e0cd;
+      --brown: #b07b5a;
+      --light: #f8f1e7;
+      --shadow: rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #2e1f15 0%, #19130b 100%);
+      color: var(--light);
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+      padding: 2.5rem 0;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .brand span {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 999px;
+      background: var(--brown);
+      display: grid;
+      place-items: center;
+      color: var(--light);
+      font-weight: 700;
+    }
+
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      margin-left: 1.75rem;
+      opacity: 0.85;
+      transition: opacity 0.2s ease;
+    }
+
+    nav a:hover {
+      opacity: 1;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+    }
+
+    .hero-copy .eyebrow {
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      letter-spacing: 0.14em;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      line-height: 0.98;
+      margin-bottom: 1rem;
+      letter-spacing: -0.06em;
+    }
+
+    .hero-copy p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #e9d8c4;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 1.8rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--cream);
+      color: #1f1208;
+      box-shadow: 0 18px 35px rgba(219, 176, 136, 0.25);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--light);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-image {
+      position: relative;
+      background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0));
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .hero-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.12), transparent 42%);
+      pointer-events: none;
+    }
+
+    .cup {
+      width: 100%;
+      aspect-ratio: 1.05;
+      border-radius: 2.5rem;
+      background: #2b1d13;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cup::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 40% 30%, rgba(255,255,255,0.18), transparent 25%),
+                  linear-gradient(180deg, rgba(255,255,255,0.06), transparent 50%);
+      pointer-events: none;
+    }
+
+    .saucer {
+      position: absolute;
+      inset: auto 10% 12%;
+      height: 1.8rem;
+      width: 80%;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      filter: blur(1.1px);
+    }
+
+    .coffee {
+      position: absolute;
+      top: 18%;
+      left: 10%;
+      width: 80%;
+      height: 42%;
+      border-radius: 50% / 45%;
+      background: radial-gradient(circle at 30% 30%, #d9b085, #7b4e3d 70%, #4d2f21);
+      box-shadow: inset 0 0 45px rgba(0,0,0,0.35);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .feature {
+      padding: 1.3rem 1.2rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      min-height: 12rem;
+    }
+
+    .feature h3 {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .feature p {
+      margin-top: 0.8rem;
+      line-height: 1.75;
+      color: #dcd0c0;
+    }
+
+    .footer {
+      margin-top: 4rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 2rem 1.2rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-item {
+      min-width: 220px;
+    }
+
+    .footer-item h4 {
+      margin-bottom: 0.9rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .footer-item p,
+    .footer-item a {
+      color: #cbb8a2;
+      text-decoration: none;
+      line-height: 1.9;
+      font-size: 0.96rem;
+    }
+
+    .highlight {
+      color: var(--brown);
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .page {
+        padding: 1.5rem 0;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-copy h1 {
+        font-size: 2.7rem;
+      }
+
+      .hero-image {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="#">
+        <span>R</span>
+        Roast & Bloom
+      </a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#visit">Visit</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Freshly brewed daily</span>
+        <h1>Warm coffee. Crafted comfort. Sweet moments.</h1>
+        <p>Welcome to Roast & Bloom, where every cup is slow-roasted, artfully poured, and served with a cozy touch. Discover handcrafted espresso, seasonal specialties, and a calm place to pause.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">View Menu</a>
+          <a class="btn btn-secondary" href="#visit">Book a Table</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="cup">
+          <div class="coffee"></div>
+          <div class="saucer"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-grid">
+      <article class="feature">
+        <strong>Single-origin beans</strong>
+        <h3>Direct trade coffee</h3>
+        <p>We partner with small farms to bring bright, rich beans roasted to highlight each origin’s unique flavor.</p>
+      </article>
+      <article class="feature">
+        <strong>Signature drinks</strong>
+        <h3>Seasonal favorites</h3>
+        <p>From creamy lattes to iced nitro cold brew, every recipe is designed to feel indulgent and balanced.</p>
+      </article>
+      <article class="feature">
+        <strong>Cozy space</strong>
+        <h3>Relaxed atmosphere</h3>
+        <p>Comfortable seating, warm lighting, and a calm soundtrack make Roast & Bloom the perfect spot to work, chat, or unwind.</p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-item">
+        <h4>Our story</h4>
+        <p>Roast & Bloom began with a love for coffee culture and a desire to create a neighborhood refuge filled with flavor and warmth.</p>
+      </div>
+      <div class="footer-item">
+        <h4>Hours</h4>
+        <p>Mon - Fri: 7am – 7pm<br />Sat - Sun: 8am – 6pm</p>
+      </div>
+      <div class="footer-item">
+        <h4>Visit us</h4>
+        <p>123 Bean Lane<br />City Center, 67890</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
